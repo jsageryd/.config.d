@@ -137,9 +137,15 @@ local function show_splash()
   })
 
   vim.api.nvim_create_autocmd({
-    'TextChanged', 'TextChangedI', 'InsertEnter', 'BufModifiedSet',
+    'TextChanged', 'TextChangedI', 'InsertEnter',
     'BufReadPre', 'BufWinLeave', 'BufHidden', 'BufWipeout',
   }, { group = group, buffer = buf, callback = dismiss })
+
+  vim.api.nvim_create_autocmd('OptionSet', {
+    group = group,
+    pattern = 'modified',
+    callback = function() if vim.api.nvim_get_current_buf() == buf then dismiss() end end,
+  })
 
   vim.api.nvim_create_autocmd('BufWinEnter', {
     group = group,
