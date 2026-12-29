@@ -100,7 +100,7 @@
 [tag]
 	sort = version:refname
 [init]
-	defaultBranch = master
+	defaultBranch = main
 [include]
 	path = ~/.gitconfig-local
 [remote "origin"]
