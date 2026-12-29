@@ -101,6 +101,7 @@
 	sort = version:refname
 [init]
 	defaultBranch = main
+	defaultObjectFormat = sha256
 [include]
 	path = ~/.gitconfig-local
 [remote "origin"]
